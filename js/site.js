@@ -81,19 +81,6 @@ function stageHTML(text){
 }
 function miniStage(el, cls, text){ el.innerHTML = `<div class="stage ${cls}" style="position:absolute;inset:0;border:0;border-radius:0">${stageHTML(text || 'DESVELO')}</div>`; }
 
-/* ---------- Catálogo ---------- */
-const li = a => a.map(x => `<li>${x}</li>`).join('');
-$('#setups').innerHTML = Object.entries(SETUPS).map(([k,s],i) => `
-  <article class="pack${k === 'levante' ? ' feat' : ''}"><div class="mini" data-mini="p-${k}"></div><div class="body">
-    <h3>${s.name}</h3><span class="for">${s.for}</span>
-    <div class="spec"><div><h4>Sonido</h4><ul>${li(s.sonido)}</ul></div><div><h4>Luz y efectos</h4><ul>${li(s.luz)}</ul></div><div><h4>Estructura</h4><ul>${li(s.est)}</ul></div></div>
-    <div class="foot-p"><p class="iva">Transporte, montaje y desmontaje incluidos.</p><a class="btn ${k === 'levante' ? 'btn-light' : 'btn-line'}" href="#monta" data-pack="${k}" aria-label="Elegir ${s.name}">Elegir</a></div>
-  </div></article>`).join('');
-$$('[data-mini]').forEach(m => miniStage(m, m.dataset.mini + (m.dataset.mini === 'p-tramontana' ? ' x-pantallas' : '')));
-$('#addons').innerHTML = ADDONS.map(([k,t,d,f]) => `<article class="ex"><span class="ic">${svg(k)}</span><div><span class="for">${f}</span><h3>${t}</h3><p>${d}</p></div></article>`).join('');
-$('#visual').innerHTML = VISUAL.map(([k,t,d]) => `<article class="ex" style="flex-direction:column"><span class="ic">${svg(k)}</span><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
-$('#others').innerHTML = OTHERS.map(([k,t,d]) => `<article class="ex"><span class="ic">${svg(k)}</span><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
-
 /* ---------- Configurador ---------- */
 const TYPES = {boda:['Boda','VUESTROS NOMBRES'], cumple:['Cumpleaños','FELIZ 30'], empresa:['Evento de empresa','TU MARCA'], fiesta:['Fiesta','DESVELO']};
 const st = {type:'boda', pack:'levante', sesion:true, ceremonia:true, coctel:'', hours:0, laserbar:false, beams:false, led:0, extras:new Set(['chispas']), place:'', text:''};
@@ -167,121 +154,6 @@ $('#ask').addEventListener('click', () => {
   $('#c-m').value = `Me interesa este montaje:\n${L.map(t => `· ${t}`).join('\n')}${st.text ? `\nTexto en pantallas: ${st.text}` : ''}`;
 });
 
-/* ---------- Hero: focos, brújula, faders y DROP ---------- */
-const hero = $('#hero'), beams = $('#beams');
-const BX = [8, 26, 50, 74, 92];
-beams.innerHTML = BX.map((x,i) => `<div class="beam" style="--x:calc(${x}% - 60px);--dh:${(i-2)*25}"></div>`).join('');
-const beamEls = $$('.beam', beams), rose = $('#rose');
-function aim(cx, cy){
-  const r = hero.getBoundingClientRect();
-  beamEls.forEach((b, i) => {
-    const bx = r.left + r.width * BX[i] / 100;
-    const ang = Math.atan2(cx - bx, Math.max(60, cy - r.top)) * 180 / Math.PI;
-    b.style.setProperty('--r', (-ang).toFixed(1) + 'deg');
-  });
-  const c = $('#compass').getBoundingClientRect();
-  rose.style.rotate = (Math.atan2(cx - (c.left + c.width/2), -(cy - (c.top + c.height/2))) * 180 / Math.PI).toFixed(1) + 'deg';
-}
-if (!reduce){
-  hero.addEventListener('pointermove', e => aim(e.clientX, e.clientY));
-  let t = 0;
-  (function idle(){ if (!hero.matches(':hover') && !hero.closest('[data-view]').hidden){ t += .012 * (parseFloat(getComputedStyle(root).getPropertyValue('--spd')) || 1); const r = hero.getBoundingClientRect(); if (r.bottom > 0 && r.height) aim(r.left + r.width * (.5 + .4 * Math.sin(t)), r.top + r.height * (.75 + .15 * Math.cos(t * 1.3))); } requestAnimationFrame(idle); })();
-}
-$('#f-color').addEventListener('input', e => root.style.setProperty('--h', e.target.value));
-$('#f-int').addEventListener('input', e => root.style.setProperty('--int', e.target.value / 100));
-$('#f-spd').addEventListener('input', e => root.style.setProperty('--spd', e.target.value / 100));
-let actx;
-function kick(when){
-  const o = actx.createOscillator(), g = actx.createGain();
-  o.frequency.setValueAtTime(150, when); o.frequency.exponentialRampToValueAtTime(40, when + .18);
-  g.gain.setValueAtTime(.9, when); g.gain.exponentialRampToValueAtTime(.001, when + .3);
-  o.connect(g).connect(actx.destination); o.start(when); o.stop(when + .32);
-}
-$('#drop').addEventListener('click', () => {
-  if (hero.classList.contains('drop')) return;
-  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const n = actx.currentTime; for (let i = 0; i < 8; i++) kick(n + i * .25); } catch (e) {}
-  if (reduce) return;
-  hero.classList.add('drop');
-  const h0 = +$('#f-color').value; let k = 0;
-  const iv = setInterval(() => root.style.setProperty('--h', (h0 + (++k) * 47) % 360), 250);
-  setTimeout(() => { hero.classList.remove('drop'); clearInterval(iv); root.style.setProperty('--h', h0); }, 2000);
-});
-
-/* ===================== BODAS ===================== */
-const W = {a:'', b:'', date:''};
-const wNames = () => `${W.a || 'Ana'} & ${W.b || 'Javi'}`;
-function renderSign(){
-  $('#w-names').textContent = wNames().toUpperCase();
-  const c = $('#w-count');
-  if (!W.date){ c.textContent = (W.a || W.b) ? 'Ahora, vuestra fecha.' : 'Escribid vuestros nombres y vuestra fecha.'; return; }
-  const d = Math.ceil((new Date(W.date + 'T12:00:00') - new Date()) / 864e5);
-  if (d > 0) c.innerHTML = `Faltan <b>${d}</b> días. ${d > 120 ? 'Tiempo de sobra para montarla bien.' : d > 30 ? 'Aún llegáis: reservad ya vuestra fecha.' : '¡Queda nada! Escribidnos hoy.'}`;
-  else if (d === 0) c.innerHTML = '<b>¡Es hoy!</b> Enhorabuena.';
-  else c.textContent = 'Esa fecha ya ha pasado. ¿Seguro que es esa?';
-}
-$('#w-a').addEventListener('input', e => { W.a = e.target.value.trim(); renderSign(); });
-$('#w-b').addEventListener('input', e => { W.b = e.target.value.trim(); renderSign(); });
-$('#w-date').addEventListener('input', e => { W.date = e.target.value; renderSign(); });
-renderSign();
-function reserve(){
-  $('#c-type').value = 'Boda';
-  if (W.date) $('#c-d').value = W.date;
-  if (W.a) $('#c-n').value = W.a;
-  if (!$('#c-m').value) $('#c-m').value = `Hola, somos ${wNames()} y nos casamos${W.date ? ' el ' + new Date(W.date + 'T12:00:00').toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'}) : ''}. Queremos reservar fecha.`;
-}
-$('#w-reserve').addEventListener('click', reserve);
-$('#w-reserve2').addEventListener('click', reserve);
-$$('#moments .mo').forEach(m => m.addEventListener('click', () => m.setAttribute('aria-expanded', m.getAttribute('aria-expanded') !== 'true')));
-
-(function(){
-  const d = $('#dance');
-  let sp = ''; for (let i = 0; i < 16; i++) sp += `<i style="--sx:${(Math.random()*40-20).toFixed(0)}px;animation-delay:${(Math.random()*1.1).toFixed(2)}s"></i>`;
-  d.innerHTML = `<div class="st-spot"></div><div class="st-floor"></div><div class="st-pool"></div>
-    <svg class="st-couple" viewBox="0 0 120 160" aria-hidden="true"><g fill="#0A0809">
-      <circle cx="48" cy="22" r="11"/><path d="M36 38h24l4 50-6 66h-8l-4-50-4 50h-8l-4-66z"/>
-      <circle cx="76" cy="28" r="10"/><path d="M68 42h16l3 30 22 82H46l20-82z"/><path d="M60 46 70 58M52 44l18 14" stroke="#0A0809" stroke-width="7" stroke-linecap="round"/></g></svg>
-    <div class="st-spark l">${sp}</div><div class="st-spark r">${sp}</div><div class="st-co2 l"></div><div class="st-co2 r"></div><div class="st-fog"></div>`;
-  const map = {spot:'x-spot', humo:'x-humo', chispas:'x-chispas', co2:'x-co2'};
-  $$('#fx .tog').forEach(b => b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
-    d.classList.toggle(map[b.dataset.fx], on);
-  }));
-})();
-
-(function(){
-  const Q = [
-    ['¿Cómo os imagináis el final de la noche?', [['Cenando y charlando con los nuestros','calma'],['Bailando hasta que nos echen','fiesta'],['Un fiestón que se recuerde años','show']]],
-    ['¿Cuántos invitados seréis?', [['Íntima, solo los de verdad','s'],['Hasta unos 150','m'],['Más de 150','l']]],
-    ['¿Qué momento os hace más ilusión?', [['La ceremonia','cer'],['La entrada al banquete','ent'],['El primer baile','baile'],['La fiesta','fiesta']]]
-  ];
-  const box = $('#quiz'); const a = [];
-  function step(i){
-    if (i >= Q.length) return result();
-    box.innerHTML = `<p class="q-step">Pregunta ${i+1} de ${Q.length}</p><h3 class="q-q">${Q[i][0]}</h3><div class="q-opts">${Q[i][1].map(([t,v]) => `<button type="button" data-v="${v}">${t}</button>`).join('')}</div>`;
-    $$('button', box).forEach(b => b.addEventListener('click', () => { a[i] = b.dataset.v; step(i + 1); }));
-  }
-  function result(){
-    let pack = a[0] === 'calma' ? 'brisa' : a[0] === 'fiesta' ? 'levante' : 'tramontana';
-    if (a[1] === 'l') pack = 'tramontana';
-    if (a[1] === 's' && pack === 'tramontana') pack = 'levante';
-    const ex = new Set(({cer:[], ent:['chispas'], baile:['chispas'], fiesta:['bolas','co2']})[a[2]]);
-    if (a[0] === 'show') ex.add('laser');
-    const s = {sesion:true, ceremonia:a[2] === 'cer' || a[0] === 'calma', coctel:a[0] === 'calma' ? 'playlist' : 'dj', hours:a[0] === 'show' ? 1 : 0, led:BIG.includes(pack) && a[0] === 'show' ? 4 : 0};
-    const name = a[0] === 'show' ? 'La boda festival' : {brisa:'La boda elegante', levante:'La boda fiestera', tramontana:'La boda a lo grande'}[pack];
-    const desc = {brisa:'Cuidáis cada detalle y queréis que la música acompañe sin robar protagonismo.', levante:'Lo vuestro es la pista. Una cena bonita y después, que no se siente nadie.', tramontana:'Mucha gente y muchas ganas: sonido con pegada y un escenario que se nota.'}[pack];
-    const descF = a[0] === 'show' ? 'Queréis que vuestra boda sea EL evento del año. Modo festival.' : desc;
-    const items = ['Sesión Desvelo' + (s.hours ? ` + ${s.hours} h extra` : ''), s.ceremonia ? 'Ceremonia' : '', s.coctel === 'dj' ? 'Cóctel con DJ' : 'Cóctel playlist', `Escenario ${SETUPS[pack].name}`, s.led ? `Pantallas LED ${s.led} m²` : '', ...CFG_EX.filter(([k]) => ex.has(k)).map(([,t]) => t)].filter(Boolean);
-    box.innerHTML = `<div class="q-res"><div><p class="q-step">Vuestro resultado</p><h3>${name}</h3><p>${descF}</p><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul>
-      <div class="acts"><a class="btn btn-gold" href="#monta" id="q-go">Ver mi montaje</a><button class="btn btn-line" type="button" id="q-again">Repetir test</button></div></div>
-      <div class="stage" id="q-stage" role="img" aria-label="Vista previa de la boda recomendada"></div></div>`;
-    const qs = $('#q-stage'); qs.innerHTML = stageHTML(W.a || W.b ? wNames().toUpperCase() : 'LOVE');
-    qs.className = `stage p-${pack} ` + [...ex].map(x => 'x-' + x).join(' ') + (s.led ? ' x-pantallas' : '');
-    $('#q-again').addEventListener('click', () => step(0));
-    $('#q-go').addEventListener('click', () => { Object.assign(st, s, {type:'boda', pack, extras:new Set(ex), laserbar:false, beams:false}); if (W.a || W.b){ st.text = wNames().toUpperCase(); $('#b-text').value = st.text; } renderStage(); });
-  }
-  step(0);
-})();
-
 /* ---------- Contacto ---------- */
 const CARD_IC = {wa:'<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>', tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4l2.7.7a2 2 0 0 1 1.7 2z"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>', pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'};
 const ci = k => `<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CARD_IC[k]}</svg></span>`;
@@ -306,15 +178,28 @@ $('#form').addEventListener('submit', e => {
   show('ok', 'Solicitud preparada. (Falta conectar el WhatsApp o email de Desvelo para enviarla.)');
 });
 
+/* ---------- Portada: vídeo y cabecera ---------- */
+const vid = $('#hero-video'), head = $('header.site');
+function heroVideo(on){
+  if (!vid) return;
+  if (reduce){ vid.removeAttribute('autoplay'); vid.pause(); return; }
+  if (on) vid.play().catch(() => {}); else vid.pause();
+}
+function onScroll(){ head.classList.toggle('solid', document.body.dataset.page !== 'inicio' || scrollY > 40); }
+addEventListener('scroll', onScroll, {passive:true});
+
 /* ---------- Páginas ---------- */
 const views = $$('[data-view]');
-const TITLES = {inicio:'Desvelo', catalogo:'Catálogo · Desvelo', bodas:'Bodas · Desvelo', monta:'Monta tu evento · Desvelo', contacto:'Contacto · Desvelo'};
+const TITLES = {inicio:'Desvelo · La noche en la que nadie quiere irse a dormir', monta:'Monta tu evento · Desvelo', contacto:'Contacto · Desvelo'};
 function route(){
   let id = location.hash.slice(1);
   if (!views.some(v => v.dataset.view === id)) id = 'inicio';
   views.forEach(v => v.hidden = v.dataset.view !== id);
   $$('[data-nav]').forEach(a => a.dataset.nav === id ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   document.title = TITLES[id];
+  document.body.dataset.page = id;
+  heroVideo(id === 'inicio');
+  onScroll();
   scrollTo({top:0, behavior:'instant'});
 }
 addEventListener('hashchange', route); route();
