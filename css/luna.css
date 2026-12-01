@@ -114,3 +114,24 @@ footer.site{border-top:1px solid var(--line)}
 .moon-tag{text-wrap:balance;max-width:34ch}
 .logo{transition:opacity .35s}
 body[data-page="inicio"] header.site:not(.solid) .logo{opacity:0;pointer-events:none}
+
+/* ===== Portada con proporciones tipo Twojeys ===== */
+header.site,header.site.solid{background:#080808;border-bottom:1px solid #1b1b1b;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;padding-inline:clamp(16px,3vw,40px)}
+.nav3 .logo{opacity:1!important;pointer-events:auto!important}
+.nav3 .logo img{height:22px;width:auto}
+.nav3 nav a{font-family:var(--fine);font-weight:500;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:rgb(245 235 221 / .8)}
+.nav3 nav a:hover,.nav3 nav a[aria-current="page"]{color:var(--cream)}
+.nav-r{justify-self:end}
+@media (max-width:600px){.nav3 nav a{font-size:.6rem;letter-spacing:.14em}.nav3 .logo img{height:18px}}
+main{padding-top:60px!important}
+
+.tj-hero{position:relative;width:100%;aspect-ratio:5/3;max-height:calc(100svh - 60px);min-height:420px;overflow:hidden;padding:0;display:grid;place-items:center;isolation:isolate;background:#000}
+.tj-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tj-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 0 0 / .18)}
+.tj-in{display:grid;justify-items:center;text-align:center;padding:0 20px;gap:14px}
+.tj-title{font-family:var(--fine);font-weight:600;font-stretch:normal;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;font-size:clamp(1.7rem,1rem + 2.6vw,3.2rem);max-width:20ch;color:var(--cream);text-wrap:balance}
+.tj-label{font-family:var(--fine);font-weight:500;font-size:clamp(.7rem,.65rem + .2vw,.82rem);letter-spacing:.24em;text-transform:uppercase;color:rgb(245 235 221 / .85);margin-bottom:clamp(20px,3vw,44px)}
+.tj-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border:1px solid var(--cream);color:var(--cream);text-decoration:none;font-family:var(--fine);font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;transition:background .2s,color .2s}
+.tj-btn:hover{background:var(--cream);color:var(--bg)}
+@media (max-width:700px){.tj-hero{aspect-ratio:auto;height:78svh;max-height:none}}
