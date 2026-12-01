@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://desvelo.es/sitemap.xml
+Sitemap: https://desveloeventos.es/sitemap.xml
