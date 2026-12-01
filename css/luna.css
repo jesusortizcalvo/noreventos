@@ -101,3 +101,16 @@ footer.site{border-top:1px solid var(--line)}
 .page-head h1{font-family:var(--fine);font-weight:300;text-transform:none;letter-spacing:-.04em;font-stretch:normal;font-size:clamp(2.6rem,1.4rem + 5vw,6rem);line-height:1}
 .kicker{font-family:var(--fine);font-weight:500;font-stretch:normal;font-size:.72rem;letter-spacing:.3em;color:rgb(245 235 221 / .6)}
 .grp h3{font-family:var(--fine);font-weight:500;font-stretch:normal;font-size:.72rem;letter-spacing:.26em;color:rgb(245 235 221 / .6)}
+
+/* Portada centrada: la marca en medio del vídeo */
+.moon-hero{flex-direction:column;align-items:stretch;justify-content:flex-end}
+.moon-center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(16px,2.6vh,28px);padding:0 16px;text-align:center;pointer-events:none}
+.moon-logo{margin:0;line-height:0}
+.moon-logo img{width:clamp(240px,46vw,720px);height:auto;filter:drop-shadow(0 4px 40px rgb(0 0 0 / .45))}
+.moon-tag{font-family:var(--fine);font-weight:400;font-size:clamp(.68rem,.6rem + .3vw,.86rem);letter-spacing:.34em;text-transform:uppercase;color:rgb(245 235 221 / .82)}
+.moon-hero .moon-foot{position:relative;margin-bottom:clamp(24px,4vh,40px)}
+.moon-shade{background:radial-gradient(ellipse at center,rgb(8 8 8 / .35) 0%,rgb(8 8 8 / .1) 55%,transparent 75%),linear-gradient(180deg,rgb(8 8 8 / .5) 0%,transparent 25%,transparent 70%,rgb(8 8 8 / .85) 100%)}
+@media (max-width:600px){.moon-hero .moon-foot .credit{display:none}}
+.moon-tag{text-wrap:balance;max-width:34ch}
+.logo{transition:opacity .35s}
+body[data-page="inicio"] header.site:not(.solid) .logo{opacity:0;pointer-events:none}
