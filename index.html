@@ -8,7 +8,9 @@
 <meta property="og:title" content="Desvelo · Ponle norte a tu fiesta">
 <meta property="og:description" content="Sonido, luces, escenarios y extras para bodas y eventos.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2308080B'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23fff' stroke-width='8'/%3E%3Cpath d='M50 8 57 43 92 50 57 57 50 92 43 57 8 50 43 43Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,500..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +21,7 @@
 
 <header class="site">
   <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="Desvelo, inicio">DESVELO</a>
+    <a class="logo" href="#inicio" aria-label="Desvelo, inicio"><img src="img/logo-desvelo-crema.png" alt="Desvelo" width="1359" height="269"></a>
     <nav class="tabs" aria-label="Páginas">
       <a href="#inicio" data-nav="inicio">Inicio</a>
       <a href="#catalogo" data-nav="catalogo">Catálogo</a>
@@ -48,24 +50,14 @@
       </div>
     </div>
     <div class="compass-box">
-      <svg class="compass" id="compass" viewBox="0 0 200 200" role="img" aria-label="Rosa de los vientos que sigue al cursor">
-        <circle cx="100" cy="100" r="66" fill="none" stroke="#fff" stroke-width="12"/>
+      <svg class="compass" id="compass" viewBox="0 0 200 200" role="img" aria-label="La estrella de Desvelo, que sigue al cursor">
+        <circle cx="100" cy="100" r="86" fill="var(--cream)"/>
         <g class="rose" id="rose">
-          <path d="M100 4 108 92 100 100Z" fill="#fff"/><path d="M100 4 92 92 100 100Z" fill="none" stroke="#fff" stroke-width="2"/>
-          <path d="M196 100 108 108 100 100Z" fill="#fff"/><path d="M196 100 108 92 100 100Z" fill="none" stroke="#fff" stroke-width="2"/>
-          <path d="M100 196 92 108 100 100Z" fill="#fff"/><path d="M100 196 108 108 100 100Z" fill="none" stroke="#fff" stroke-width="2"/>
-          <path d="M4 100 92 92 100 100Z" fill="#fff"/><path d="M4 100 92 108 100 100Z" fill="none" stroke="#fff" stroke-width="2"/>
-          <g transform="rotate(45 100 100)" opacity=".9">
-            <path d="M100 38 105 95 100 100Z" fill="#fff"/><path d="M100 38 95 95 100 100Z" fill="none" stroke="#fff" stroke-width="2"/>
-            <path d="M162 100 105 105 100 100Z" fill="#fff"/><path d="M162 100 105 95 100 100Z" fill="none" stroke="#fff" stroke-width="2"/>
-            <path d="M100 162 95 105 100 100Z" fill="#fff"/><path d="M100 162 105 105 100 100Z" fill="none" stroke="#fff" stroke-width="2"/>
-            <path d="M38 100 95 95 100 100Z" fill="#fff"/><path d="M38 100 95 105 100 100Z" fill="none" stroke="#fff" stroke-width="2"/>
-          </g>
-          <circle cx="100" cy="100" r="5" fill="var(--light)"/>
+          <path d="M100 30C104 74 126 96 170 100C126 104 104 126 100 170C96 126 74 104 30 100C74 96 96 74 100 30Z" fill="var(--bg)"/>
         </g>
       </svg>
       <div class="desk" role="group" aria-label="Mesa de luces">
-        <div class="fader"><input type="range" id="f-color" min="0" max="360" value="190" aria-label="Color de las luces"><label for="f-color">Color</label></div>
+        <div class="fader"><input type="range" id="f-color" min="0" max="360" value="12" aria-label="Color de las luces"><label for="f-color">Color</label></div>
         <div class="fader"><input type="range" id="f-int" min="15" max="100" value="85" aria-label="Intensidad"><label for="f-int">Intens.</label></div>
         <div class="fader"><input type="range" id="f-spd" min="40" max="250" value="100" aria-label="Velocidad"><label for="f-spd">Veloc.</label></div>
         <button class="drop-btn" type="button" id="drop" aria-label="Lanzar el drop">DROP</button>
@@ -371,7 +363,7 @@
 
 <footer class="site">
   <div class="wrap foot">
-    <span class="logo">DESVELO</span>
+    <img class="foot-logo" src="img/logo-desvelo-crema.png" alt="Desvelo" width="1359" height="269" loading="lazy">
     <nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#bodas">Bodas</a><a href="#monta">Monta tu evento</a><a href="#contacto">Contacto</a></nav>
     <span>© <span class="year">2026</span> Desvelo</span>
   </div>
