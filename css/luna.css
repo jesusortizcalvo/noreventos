@@ -135,3 +135,22 @@ main{padding-top:60px!important}
 .tj-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border:1px solid var(--cream);color:var(--cream);text-decoration:none;font-family:var(--fine);font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;transition:background .2s,color .2s}
 .tj-btn:hover{background:var(--cream);color:var(--bg)}
 @media (max-width:700px){.tj-hero{aspect-ratio:auto;height:78svh;max-height:none}}
+
+/* ===== Pasada anti-slop (03/12/2026) ===== */
+/* 1. Etiquetas: menos espaciado, que se lean como texto y no como adorno */
+.label{letter-spacing:.14em;font-size:.74rem}
+figcaption,.credit{letter-spacing:.1em}
+.tj-label{letter-spacing:.14em;color:rgb(245 235 221 / .95);text-shadow:0 1px 12px rgb(0 0 0 / .6)}
+.tj-title{text-shadow:0 2px 24px rgb(0 0 0 / .35)}
+/* 2. Servicios sin numeración falsa: título y descripción */
+.svc-list li{grid-template-columns:1fr 1fr}
+.svc-list li:hover{padding-left:0}
+.svc-list h2{transition:color .2s,transform .25s}
+@media (hover:hover){.svc-list li:hover h2{transform:translateX(10px)}}
+@media (max-width:720px){.svc-list li{grid-template-columns:1fr;gap:8px}.svc-list p{grid-column:auto}}
+/* 3. Una sola familia de botones: rectangulares como el de la portada */
+.btn{border-radius:0;min-height:48px}
+.close-acts .btn-line{border-color:rgb(245 235 221 / .6)}
+/* 4. Menos vacío antes de la Tierra */
+.bleed{min-height:min(72svh,720px)}
+.services{padding-bottom:clamp(48px,6vw,80px)}
