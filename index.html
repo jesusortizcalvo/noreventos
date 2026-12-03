@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,500..800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/luna.css?v=6">
+<link rel="stylesheet" href="css/luna.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -27,7 +27,7 @@
   <div class="nav3">
     <nav class="nav-l" aria-label="Principal"><a href="#monta" data-nav="monta">Monta tu evento</a></nav>
     <a class="logo" href="#inicio" aria-label="Desvelo, inicio"><img src="img/logo-desvelo-crema.png" alt="Desvelo" width="1359" height="269"></a>
-    <nav class="nav-r" aria-label="Contacto"><a href="#contacto" data-nav="contacto">Contacto</a></nav>
+    <nav class="nav-r" aria-label="Más"><a class="hide-sm" href="#fincas" data-nav="fincas">Fincas y planners</a><a href="#contacto" data-nav="contacto">Contacto</a></nav>
   </div>
 </header>
 
@@ -137,6 +137,37 @@
 </section>
 </div>
 
+<!-- ================= FINCAS Y WEDDING PLANNERS ================= -->
+<div data-view="fincas" hidden>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Para fincas y wedding planners</h1>
+    <p class="lead">Trabajamos con vuestro espacio y vuestro guion, no contra ellos. Montaje limpio, horarios cerrados y un sonido que respeta el limitador.</p>
+  </div>
+</section>
+<section class="services" aria-label="Cómo trabajamos con fincas y planners">
+  <div class="wrap">
+    <ul class="svc-list">
+      <li><h2>Horarios y montaje</h2><p>Coordinamos con la finca la carga, el montaje y el desmontaje. Todo queda montado y probado antes de que lleguen los invitados.</p></li>
+      <li><h2>Sonido y limitador</h2><p>Trabajamos con el limitador de la finca y ajustamos el volumen a cada momento y espacio: ceremonia, cóctel, banquete y pista.</p></li>
+      <li><h2>Un guion compartido</h2><p>Un único interlocutor. Las entradas, los discursos y el primer baile van en un guion que compartimos con el planner y la pareja.</p></li>
+      <li><h2>Ficha técnica</h2><p>Antes de cada evento os enviamos lo que necesitamos: espacio para la cabina, tomas de corriente y acceso para la carga. Si la finca pide documentación, la preparamos.</p></li>
+      <li><h2>Equipo propio</h2><p>Sonido RCF, luces controladas por DMX, humo y efectos. Lo traemos, lo montamos y lo recogemos nosotros.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="closing" aria-labelledby="h-fincas-cta">
+  <div class="wrap">
+    <h2 id="h-fincas-cta" class="close-title close-sm">¿Hablamos?</h2>
+    <p class="lead lead-c">Si sois una finca o un wedding planner de Cantabria y queréis trabajar con nosotros, os visitamos y os enseñamos el montaje.</p>
+    <div class="close-acts">
+      <a class="btn btn-light" href="#contacto" id="fincas-ask">Escríbenos</a>
+    </div>
+    <a class="mail" href="mailto:info@desveloeventos.es?subject=Fincas%20y%20wedding%20planners">info@desveloeventos.es</a>
+  </div>
+</section>
+</div>
+
 <!-- ================= CONTACTO ================= -->
 <div data-view="contacto" hidden>
 <section class="page-head">
@@ -157,7 +188,7 @@
         <div class="field"><label for="c-t">Teléfono</label><input id="c-t" type="tel" autocomplete="tel"></div>
       </div>
       <div class="row">
-        <div class="field"><label for="c-type">Tipo de evento</label><select id="c-type"><option>Boda</option><option>Cumpleaños</option><option>Evento de empresa</option><option>Fiesta</option><option>Otro</option></select></div>
+        <div class="field"><label for="c-type">Tipo de evento</label><select id="c-type"><option>Boda</option><option>Cumpleaños</option><option>Evento de empresa</option><option>Fiesta</option><option>Finca o wedding planner</option><option>Otro</option></select></div>
         <div class="field"><label for="c-d">Fecha</label><input id="c-d" type="date"></div>
       </div>
       <div class="row">
@@ -178,11 +209,11 @@
 <footer class="site">
   <div class="wrap foot">
     <img class="foot-logo" src="img/logo-desvelo-crema.png" alt="Desvelo" width="1359" height="269" loading="lazy">
-    <nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#monta">Monta tu evento</a><a href="#contacto">Contacto</a><a href="mailto:info@desveloeventos.es">info@desveloeventos.es</a></nav>
+    <nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#monta">Monta tu evento</a><a href="#fincas">Fincas y planners</a><a href="#contacto">Contacto</a><a href="mailto:info@desveloeventos.es">info@desveloeventos.es</a></nav>
     <span>© <span class="year">2026</span> Desvelo · Imágenes: NASA, dominio público</span>
   </div>
 </footer>
 
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=7"></script>
 </body>
 </html>

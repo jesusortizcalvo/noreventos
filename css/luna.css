@@ -154,3 +154,10 @@ figcaption,.credit{letter-spacing:.1em}
 /* 4. Menos vacío antes de la Tierra */
 .bleed{min-height:min(72svh,720px)}
 .services{padding-bottom:clamp(48px,6vw,80px)}
+
+/* Página fincas y wedding planners */
+.nav-r{display:flex;gap:clamp(16px,2.4vw,32px)}
+[data-view="fincas"] .svc-list{margin-top:0}
+.close-sm{font-size:clamp(2.4rem,1.4rem + 4vw,5rem)}
+.lead-c{margin:20px auto 0;text-align:center}
+[data-view="fincas"] .closing{padding-top:clamp(40px,6vw,80px)}

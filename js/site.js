@@ -188,9 +188,12 @@ function heroVideo(on){
 function onScroll(){ head.classList.toggle('solid', document.body.dataset.page !== 'inicio' || scrollY > 40); }
 addEventListener('scroll', onScroll, {passive:true});
 
+/* ---------- Fincas: preselecciona el tipo en el formulario ---------- */
+const fa = $('#fincas-ask'); if (fa) fa.addEventListener('click', () => { $('#c-type').value = 'Finca o wedding planner'; });
+
 /* ---------- Páginas ---------- */
 const views = $$('[data-view]');
-const TITLES = {inicio:'Desvelo · La noche en la que nadie quiere irse a dormir', monta:'Monta tu evento · Desvelo', contacto:'Contacto · Desvelo'};
+const TITLES = {inicio:'Desvelo · La noche en la que nadie quiere irse a dormir', monta:'Monta tu evento · Desvelo', fincas:'Fincas y wedding planners · Desvelo', contacto:'Contacto · Desvelo'};
 function route(){
   let id = location.hash.slice(1);
   if (!views.some(v => v.dataset.view === id)) id = 'inicio';
